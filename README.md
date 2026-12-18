@@ -1,81 +1,97 @@
 
 <div align="center">
 
-# 🎓 SISTEM INFORMASI MIKROKREDENSIAL
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,20,24,30&height=250&section=header&text=NEXORA&fontSize=85&fontColor=ffffff&fontAlignY=38&animation=twinkling&desc=DIGITAL%20INNOVATION%20TEAM&descAlignY=58&descSize=20" />
 
-### Kelompok 4 — Pemrograman Berbasis Platform
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=700&lines=Welcome+to+NEXORA+Team+04;Building+Digital+Innovation;Sistem+Informasi+Mikrokredensial;Learn+%E2%80%A2+Build+%E2%80%A2+Innovate" />
 
-<p>
-  <img src="https://img.shields.io/badge/Project-Mikrokredensial-2563EB?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Flutter-Mobile-02569B?style=for-the-badge&logo=flutter" />
-  <img src="https://img.shields.io/badge/Status-Development-orange?style=for-the-badge" />
-</p>
+<br/>
 
-**Membangun platform digital untuk mendukung pengelolaan informasi dan layanan program mikrokredensial.**
+![Project](https://img.shields.io/badge/PROJECT-MIKROKREDENSIAL-00D9FF?style=for-the-badge)
+![Team](https://img.shields.io/badge/TEAM-NEXORA-7B2CBF?style=for-the-badge)
+![Status](https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-orange?style=for-the-badge)
 
 </div>
 
 ---
 
-## 📌 1. Tentang Repository
+## ABOUT THE PROJECT
 
-Repository ini merupakan repository resmi **Kelompok 4** dalam kegiatan praktikum mata kuliah **Pemrograman Berbasis Platform**.
+**Sistem Informasi Mikrokredensial** merupakan proyek pengembangan aplikasi digital yang bertujuan membantu pengelolaan informasi program mikrokredensial, mulai dari penyajian katalog program, detail program, hingga aktivitas pendaftaran peserta.
 
-Proyek yang dikembangkan adalah **Sistem Informasi Mikrokredensial**, yaitu aplikasi yang dirancang untuk membantu penyampaian informasi program mikrokredensial serta mendukung proses pengelolaan dan pendaftaran peserta.
+Proyek ini dikembangkan sebagai bagian dari kegiatan pembelajaran mata kuliah **Pemrograman Berbasis Platform**.
 
-Pengembangan dilakukan secara kolaboratif dengan pembagian tanggung jawab pada bidang Backend, Frontend Web, Mobile Development, Database, Quality Assurance, dan Dokumentasi.
+### Project Goals
 
-## 👥 2. Identitas dan Anggota Kelompok
+- Membangun aplikasi informasi mikrokredensial berbasis digital.
+- Mempermudah pengguna dalam melihat informasi program.
+- Menyediakan tampilan aplikasi yang modern dan responsif.
+- Mengembangkan kemampuan kolaborasi tim dalam pengembangan perangkat lunak.
+- Menerapkan teknologi pengembangan aplikasi modern.
 
-| No. | Nama Lengkap | NIM | Akun GitHub | Peran Awal |
+---
+
+## TEAM IDENTITY
+
+<div align="center">
+
+# NEXORA
+### DIGITAL INNOVATION TEAM — TEAM 04
+
+*"Learn. Create. Innovate."*
+
+</div>
+
+NEXORA merupakan tim pengembang yang berfokus pada kolaborasi, inovasi, dan pengembangan solusi digital melalui teknologi.
+
+## TEAM MEMBERS
+
+| No. | Nama | NIM | GitHub | Role |
 |:---:|---|:---:|---|---|
-| 1 | Mohammad Faruq | 2024520080 | [@080-Faruk](https://github.com/080-Faruk) | BE Lead |
-| 2 | M. Febri Dei Dana Saputra | 2024520089 | [@088-febri](https://github.com/088-febri) | Mobile |
-| 3 | Ach Ramadani | 2024520081 | [@081_ramaa](https://github.com/081_ramaa) | DB / QA / Docs |
-| 4 | Riko Adi Setiawan | 2024520024 | [@024-Riko](https://github.com/024-Riko) | FE Web |
+| 1 | Mohammad Faruq | 2024520080 | [080-Faruk](https://github.com/080-Faruk) | Backend Lead |
+| 2 | M. Febri Dei Dana Saputra | 2024520089 | [088-febri](https://github.com/088-febri) | Mobile Developer |
+| 3 | Ach Ramadani | 2024520081 | [081_ramaa](https://github.com/081_ramaa) | Database / QA / Documentation |
+| 4 | Riko Adi Setiawan | 2024520024 | [024-Riko](https://github.com/024-Riko) | Frontend Web Developer |
 
-**Informasi Kelompok**
+---
 
-- Nama Kelompok: Kelompok 4
-- Nama Proyek: Sistem Informasi Mikrokredensial
-- Jumlah Anggota: 4 Mahasiswa
-- Mata Kuliah: Pemrograman Berbasis Platform
+## APPLICATION FEATURES
 
-> Pembagian peran merupakan pembagian awal dan dapat berubah mengikuti rotasi fase serta ketentuan praktikum.
+### Mobile Application
 
-## 🎯 3. Deskripsi Proyek
+| No. | Fitur | Keterangan |
+|:---:|---|---|
+| 1 | Login | Halaman masuk dengan validasi input |
+| 2 | Dashboard | Halaman utama aplikasi |
+| 3 | Program | Menampilkan katalog program |
+| 4 | Detail Program | Informasi lengkap program |
+| 5 | Pendaftaran | Pendaftaran program secara lokal |
+| 6 | Aktivitas | Melihat aktivitas pendaftaran |
+| 7 | Profil | Informasi profil pengguna |
 
-Sistem Informasi Mikrokredensial merupakan proyek pengembangan perangkat lunak yang berfokus pada penyediaan informasi dan layanan program mikrokredensial.
+**Catatan:** Fitur autentikasi dan pendaftaran pada aplikasi mobile saat ini masih menggunakan simulasi dan penyimpanan lokal. Integrasi backend dan database belum dianggap selesai.
 
-Sistem ini dikembangkan untuk menghadirkan pengalaman penggunaan yang lebih terstruktur, mudah diakses, dan efisien bagi pengguna.
+---
 
-### Tujuan Pengembangan
+## TECHNOLOGY STACK
 
-- Menyediakan informasi program mikrokredensial.
-- Mempermudah pengguna dalam melihat detail program.
-- Mendukung proses pendaftaran peserta.
-- Mengembangkan sistem yang dapat diakses melalui platform web dan mobile.
-- Menerapkan konsep pengembangan perangkat lunak secara kolaboratif.
+<div align="center">
 
-## ✨ 4. Fitur Aplikasi
+<img src="https://skillicons.dev/icons?i=flutter,dart,git,github,vscode&theme=dark" />
 
-Berikut fitur yang telah dikembangkan pada aplikasi mobile:
+</div>
 
-| Fitur | Keterangan | Status |
-|---|---|---|
-| Login | Halaman masuk dan validasi input | ✅ Selesai |
-| Dashboard | Ringkasan informasi program | ✅ Selesai |
-| Daftar Program | Menampilkan pilihan program | ✅ Selesai |
-| Detail Program | Informasi detail program | ✅ Selesai |
-| Pendaftaran | Pendaftaran program secara lokal | ✅ Selesai |
-| Aktivitas | Menampilkan program terdaftar | ✅ Selesai |
-| Profil | Informasi akun pengguna | ✅ Selesai |
-| Backend API | Integrasi dengan server | 🚧 Pengembangan |
-| Database | Penyimpanan data terpusat | 🚧 Pengembangan |
+| Teknologi | Kegunaan |
+|---|---|
+| Flutter | Pengembangan aplikasi mobile |
+| Dart | Bahasa pemrograman Flutter |
+| Visual Studio Code | Code editor |
+| Git | Version control |
+| GitHub | Kolaborasi dan penyimpanan repository |
 
-*Catatan: Status selesai pada fitur mobile mengacu pada implementasi antarmuka dan fungsi lokal. Pendaftaran belum terhubung dengan backend dan database.*
+---
 
-## 🏗️ 5. Struktur Repository
+## PROJECT STRUCTURE
 
 ```text
 Kelompok-4/
@@ -83,12 +99,9 @@ Kelompok-4/
 ├── README.md
 │
 ├── backend/
-│   └── ...
 │
 ├── frontend/
-│   │
 │   ├── web/
-│   │   └── ...
 │   │
 │   └── mobile/
 │       ├── android/
@@ -97,170 +110,118 @@ Kelompok-4/
 │       │   └── main.dart
 │       ├── test/
 │       ├── web/
-│       ├── pubspec.yaml
-│       └── README.md
+│       └── pubspec.yaml
 │
 └── docs/
     └── tugas-kelompok-1-kelompok.md
 ```
 
-## 🧩 6. Pembagian Tugas
+---
 
-| Peran | Tanggung Jawab |
-|---|---|
-| BE Lead | Mengembangkan dan mengelola backend aplikasi serta API. |
-| FE Web | Mengembangkan antarmuka dan fitur aplikasi berbasis web. |
-| Mobile | Mengembangkan antarmuka dan fitur aplikasi berbasis mobile menggunakan Flutter. |
-| DB / QA / Docs | Mengelola database, melakukan pengujian sistem, dan menyusun dokumentasi proyek. |
+## HOW TO RUN THE MOBILE APPLICATION
 
-## 🛠️ 7. Teknologi yang Digunakan
-
-### Mobile Development
-
-<p>
-  <img src="https://skillicons.dev/icons?i=flutter,dart" />
-</p>
-
-- Flutter — Framework pengembangan aplikasi mobile.
-- Dart — Bahasa pemrograman aplikasi.
-- Chrome — Media pengujian aplikasi Flutter Web.
-
-### Development Tools
-
-<p>
-  <img src="https://skillicons.dev/icons?i=vscode,git,github" />
-</p>
-
-- Visual Studio Code — Code editor.
-- Git — Version control.
-- GitHub — Repository dan kolaborasi pengembangan.
-
-Teknologi backend dan database akan disesuaikan dengan implementasi serta kebutuhan sistem.
-
-## 🚀 8. Cara Menjalankan Aplikasi Mobile
-
-### Persyaratan
-
-Pastikan perangkat sudah memiliki:
-
-- Flutter SDK
-- Dart SDK
-- Visual Studio Code
-- Google Chrome
-
-### Langkah Instalasi
-
-**1. Clone repository**
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/080-Faruk/kelompok-4.git
 ```
 
-**2. Masuk ke direktori mobile**
+### 2. Masuk ke Folder Mobile
 
 ```bash
 cd kelompok-4/frontend/mobile
 ```
 
-**3. Install dependencies**
+### 3. Install Dependencies
 
 ```bash
 flutter pub get
 ```
 
-**4. Jalankan aplikasi**
+### 4. Jalankan Aplikasi
+
+```bash
+flutter run
+```
+
+Untuk menjalankan melalui browser:
 
 ```bash
 flutter run -d chrome
 ```
 
-### Pengujian Aplikasi
+---
 
-Untuk memeriksa kualitas kode:
+## TESTING & QUALITY ASSURANCE
 
-```bash
-flutter analyze
-```
+Pengujian aplikasi mobile dilakukan menggunakan Flutter.
 
-Untuk menjalankan pengujian otomatis:
+| Pengujian | Hasil |
+|---|---|
+| Flutter Analyze | No issues found |
+| Flutter Test | All tests passed |
+| Flutter Run Chrome | Berhasil dijalankan |
 
-```bash
-flutter test
-```
+---
 
-Hasil pengujian terakhir:
+## DEVELOPMENT ROADMAP
 
-- `flutter analyze` — No issues found.
-- `flutter test` — All tests passed.
-- `flutter run -d chrome` — Berhasil dijalankan pada Chrome.
+- [x] Membuat struktur repository kelompok.
+- [x] Membuat project Flutter.
+- [x] Membuat halaman login.
+- [x] Membuat dashboard mobile.
+- [x] Membuat katalog program.
+- [x] Membuat detail program.
+- [x] Membuat aktivitas pendaftaran lokal.
+- [x] Menjalankan pengujian dasar aplikasi.
+- [ ] Pengembangan backend API.
+- [ ] Integrasi database.
+- [ ] Integrasi aplikasi mobile dengan backend.
+- [ ] Pengujian integrasi keseluruhan sistem.
 
-## 📚 9. Dokumentasi Proyek
+---
 
-Dokumentasi proyek disimpan pada direktori `docs/`.
+## GITHUB CONTRIBUTION
 
-Dokumentasi mencakup:
+<div align="center">
 
-- Dokumen tugas praktikum.
-- Laporan perkembangan proyek.
-- Dokumentasi implementasi sistem.
-- Bukti pengujian aplikasi.
-- Dokumentasi hasil pengembangan setiap fase.
+<img src="https://github-readme-stats.vercel.app/api?username=080-Faruk&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
 
-## 📈 10. Rencana Pengembangan
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=080-Faruk&theme=tokyonight&hide_border=true" />
 
-- [x] Membuat repository dan struktur proyek kelompok.
-- [x] Menyiapkan proyek Flutter.
-- [x] Mengembangkan halaman login.
-- [x] Mengembangkan dashboard mobile.
-- [x] Membuat halaman daftar dan detail program.
-- [x] Membuat fitur pendaftaran lokal.
-- [x] Membuat halaman aktivitas dan profil.
-- [x] Melakukan pengujian dasar Flutter.
-- [ ] Mengintegrasikan aplikasi dengan Backend API.
-- [ ] Menghubungkan sistem dengan database.
-- [ ] Mengimplementasikan autentikasi pengguna.
-- [ ] Melakukan pengujian integrasi sistem.
-- [ ] Menyelesaikan dokumentasi akhir proyek.
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=080-Faruk&theme=tokyo-night&hide_border=true" />
 
-## 🔗 11. Repository dan Kontribusi
+</div>
 
-<p align="center">
-  <a href="https://github.com/080-Faruk/kelompok-4">
-    <img src="https://img.shields.io/badge/Repository-GitHub-181717?style=for-the-badge&logo=github" />
-  </a>
-  <a href="https://github.com/080-Faruk/kelompok-4/graphs/contributors">
-    <img src="https://img.shields.io/badge/Contributors-Lihat%20Kontributor-blue?style=for-the-badge&logo=github" />
-  </a>
-</p>
+---
 
-Kontribusi setiap anggota dapat dilihat melalui riwayat commit dan halaman Contributors pada repository GitHub.
+## CONTRIBUTION SNAKE ANIMATION
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/080-Faruk/kelompok-4/output/github-contribution-grid-snake-dark.svg" alt="GitHub Contribution Snake Animation" />
+
+</div>
+
+---
+
+## DOCUMENTATION
+
+Seluruh dokumentasi proyek, pembagian tugas, dan perkembangan pengembangan sistem disimpan dalam repository ini.
+
+📁 Repository: [NEXORA — Kelompok 4](https://github.com/080-Faruk/kelompok-4)
 
 ---
 
 <div align="center">
 
-### 🎓 SISTEM INFORMASI MIKROKREDENSIAL
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,20,24,30&height=130&section=footer&animation=twinkling" />
 
-**Kelompok 4 — Pemrograman Berbasis Platform**
+### NEXORA — DIGITAL INNOVATION TEAM
 
-*Learn • Build • Collaborate • Innovate*
+**Learn • Create • Innovate**
 
-Dikembangkan dengan ❤️ oleh Kelompok 4.
-
-</div>
-
-
-<div align="center">
-
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,20,24,30&height=250&section=header&text=NEXORA&fontSize=85&fontColor=ffffff&fontAlignY=38&animation=twinkling&desc=DIGITAL%20INNOVATION%20TEAM&descAlignY=58&descSize=20" />
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=650&lines=Welcome+to+NEXORA+Team+04;Building+Digital+Innovation;Sistem+Informasi+Mikrokredensial;Learn+%E2%80%A2+Build+%E2%80%A2+Innovate" />
-
-<br/>
-
-<img src="https://img.shields.io/badge/PROJECT-MIKROKREDENSIAL-2563EB?style=for-the-badge" />
-<img src="https://img.shields.io/badge/TEAM-NEXORA-06B6D4?style=for-the-badge" />
-<img src="https://img.shields.io/badge/STATUS-DEVELOPMENT-orange?style=for-the-badge" />
+<sub>Built with passion by NEXORA Team 04 © 2026</sub>
 
 </div>
 
