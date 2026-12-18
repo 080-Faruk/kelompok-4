@@ -248,3 +248,19 @@ Kontribusi setiap anggota dapat dilihat melalui riwayat commit dan halaman Contr
 Dikembangkan dengan ❤️ oleh Kelompok 4.
 
 </div>
+
+
+<div align="center">
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,12,20,24,30&height=250&section=header&text=NEXORA&fontSize=85&fontColor=ffffff&fontAlignY=38&animation=twinkling&desc=DIGITAL%20INNOVATION%20TEAM&descAlignY=58&descSize=20" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=650&lines=Welcome+to+NEXORA+Team+04;Building+Digital+Innovation;Sistem+Informasi+Mikrokredensial;Learn+%E2%80%A2+Build+%E2%80%A2+Innovate" />
+
+<br/>
+
+<img src="https://img.shields.io/badge/PROJECT-MIKROKREDENSIAL-2563EB?style=for-the-badge" />
+<img src="https://img.shields.io/badge/TEAM-NEXORA-06B6D4?style=for-the-badge" />
+<img src="https://img.shields.io/badge/STATUS-DEVELOPMENT-orange?style=for-the-badge" />
+
+</div>
+
