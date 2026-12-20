@@ -1,5 +1,10 @@
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+
+const String baseUrl = 'http://10.181.60.244:3000/api/v1';
 
 void main() {
   runApp(const MikroKredensialApp());
@@ -47,29 +52,71 @@ class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
-
-  bool obscurePassword = true;
-
+ bool obscurePassword = true;
+bool isLoading = false;
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
   }
+Future<void> login() async {
+  if (!_formKey.currentState!.validate()) return;
+  setState(() {
+    isLoading = true;
+  });
+  try {
+    final response = await http.post(
+      Uri.parse('$baseUrl/auth/login'),
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode({
+        'nim': emailController.text.trim(),
+        'password': passwordController.text,
+      }),
+    );
+    final result = jsonDecode(response.body);
 
-  void login() {
-    if (!_formKey.currentState!.validate()) return;
+    if (!mounted) return;
 
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (_) => DashboardPage(
-          email: emailController.text.trim(),
+    if (response.statusCode == 200 && result['status'] == true) {
+      final user = result['data']['user'];
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => DashboardPage(
+  email: user['nama'] ?? emailController.text.trim(),
+  token: result['data']['token'],
+  role: user['role'],
+),
         ),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(result['message'] ?? 'Login gagal'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  } catch (e) {
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Tidak dapat terhubung ke server'),
+        backgroundColor: Colors.red,
       ),
     );
+  } finally {
+    if (mounted) {
+      setState(() {
+        isLoading = false;
+      });
+    }
   }
-
+}
   InputDecoration inputDecoration({
     required String hint,
     required IconData icon,
@@ -146,7 +193,7 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 35),
 
                     const Text(
-                      'Email Mahasiswa',
+                      'NIM Mahasiswa',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                       ),
@@ -159,7 +206,7 @@ class _LoginPageState extends State<LoginPage> {
                       controller: emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: inputDecoration(
-                        hint: 'Masukkan email',
+                        hint: 'Masukkan NIM',
                         icon: Icons.email_outlined,
                       ),
                       validator: (value) {
@@ -169,13 +216,11 @@ class _LoginPageState extends State<LoginPage> {
                           return 'Email wajib diisi';
                         }
 
-                        if (!RegExp(
-                          r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
-                        ).hasMatch(email)) {
-                          return 'Format email tidak valid';
-                        }
+                        if (email.isEmpty) {
+  return 'NIM wajib diisi';
+}
 
-                        return null;
+return null;
                       },
                     ),
 
@@ -230,7 +275,7 @@ class _LoginPageState extends State<LoginPage> {
                       width: double.infinity,
                       height: 54,
                       child: ElevatedButton(
-                        onPressed: login,
+                        onPressed: isLoading ? null : login,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: primaryColor,
                           foregroundColor: Colors.white,
@@ -238,13 +283,22 @@ class _LoginPageState extends State<LoginPage> {
                             borderRadius: BorderRadius.circular(13),
                           ),
                         ),
-                        child: const Text(
-                          'Masuk',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 16,
-                          ),
-                        ),
+                        child: isLoading
+    ? const SizedBox(
+        width: 22,
+        height: 22,
+        child: CircularProgressIndicator(
+          color: Colors.white,
+          strokeWidth: 2.5,
+        ),
+      )
+    : const Text(
+        'Masuk',
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 16,
+        ),
+      ),
                       ),
                     ),
 
@@ -367,10 +421,14 @@ const List<Program> samplePrograms = [
 
 class DashboardPage extends StatefulWidget {
   final String email;
+  final String token;
+  final String role;
 
   const DashboardPage({
     super.key,
     required this.email,
+    required this.token,
+    required this.role,
   });
 
   @override
@@ -381,6 +439,10 @@ class _DashboardPageState extends State<DashboardPage> {
   int selectedIndex = 0;
 
   final Set<String> registeredProgramIds = <String>{};
+  bool isCheckingToken = true;
+  bool isTokenValid = false;
+  String userRole = '';
+  String userName = '';
 
   final List<String> titles = const [
     'Beranda',
@@ -388,6 +450,41 @@ class _DashboardPageState extends State<DashboardPage> {
     'Aktivitas',
     'Profil',
   ];
+  Future<void> verifyToken() async {
+  try {
+    final response = await http.get(
+      Uri.parse('$baseUrl/auth/me'),
+      headers: {
+        'Authorization': 'Bearer ${widget.token}',
+      },
+    );
+
+    if (!mounted) return;
+
+    if (response.statusCode == 200) {
+      final result = jsonDecode(response.body);
+
+      setState(() {
+        isTokenValid = result['status'] == true;
+        userRole = result['data']['role'] ?? widget.role;
+        userName = result['data']['nama'] ?? widget.email;
+        isCheckingToken = false;
+      });
+    } else {
+      setState(() {
+        isTokenValid = false;
+        isCheckingToken = false;
+      });
+    }
+  } catch (e) {
+    if (!mounted) return;
+
+    setState(() {
+      isTokenValid = false;
+      isCheckingToken = false;
+    });
+  }
+}
 
   void openProgram(Program program) {
     Navigator.push(
@@ -415,6 +512,11 @@ class _DashboardPageState extends State<DashboardPage> {
       (route) => false,
     );
   }
+  @override
+void initState() {
+  super.initState();
+  verifyToken();
+}
 
   @override
   Widget build(BuildContext context) {
@@ -424,6 +526,31 @@ class _DashboardPageState extends State<DashboardPage> {
       activityPage(),
       profilePage(),
     ];
+    if (isCheckingToken) {
+  return const Scaffold(
+    body: Center(
+      child: CircularProgressIndicator(),
+    ),
+  );
+}
+
+if (!isTokenValid) {
+  return Scaffold(
+    body: Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text('Sesi login tidak valid'),
+          const SizedBox(height: 12),
+          ElevatedButton(
+            onPressed: logout,
+            child: const Text('Login Kembali'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
 
     return Scaffold(
       appBar: AppBar(
@@ -874,8 +1001,8 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ),
             const SizedBox(height: 18),
-            const Text(
-              'Mahasiswa',
+            Text(
+              userRole == 'ADMIN' ? 'Administrator' : 'Mahasiswa',
               style: TextStyle(
                 fontSize: 21,
                 fontWeight: FontWeight.bold,
@@ -888,6 +1015,23 @@ class _DashboardPageState extends State<DashboardPage> {
               style: const TextStyle(color: Colors.grey),
             ),
             const SizedBox(height: 25),
+            if (userRole == 'ADMIN')
+  const Text(
+    'Anda memiliki akses Administrator',
+    style: TextStyle(
+      color: Colors.green,
+      fontWeight: FontWeight.w600,
+    ),
+  )
+else
+  const Text(
+    'Anda masuk sebagai Mahasiswa',
+    style: TextStyle(
+      color: Colors.blue,
+      fontWeight: FontWeight.w600,
+    ),
+  ),
+const SizedBox(height: 15),
             OutlinedButton.icon(
               onPressed: logout,
               icon: const Icon(Icons.logout),
