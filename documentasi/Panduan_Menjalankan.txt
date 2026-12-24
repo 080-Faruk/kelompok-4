@@ -1,0 +1,36 @@
+**PANDUAN MENJALANKAN SISTEM INFORMASI MIKROKREDENSIAL**
+
+**A. Persiapan**
+1. Instal Node.js.
+2. Buka proyek `kelompok-4-main` menggunakan Visual Studio Code.
+3. Buka terminal VS Code.
+
+**B. Menjalankan Backend**
+1. Buka terminal baru.
+2. Masukkan perintah:
+   `cd backend`
+3. Jalankan:
+   `npm install`
+4. Jalankan server:
+   `npm run dev`
+5. Pastikan server berjalan di port 3000.
+
+**C. Menjalankan Frontend**
+1. Buka terminal baru.
+2. Masukkan perintah:
+   `cd frontend\web`
+3. Jalankan:
+   `npm install`
+4. Jalankan:
+   `npm.cmd run dev`
+5. Pastikan Vite berjalan di alamat:
+   `http://localhost:5173/`
+
+**D. Membuka Aplikasi**
+1. Buka Google Chrome.
+2. Masukkan alamat `http://localhost:5173/`.
+3. Masukkan akun administrator yang telah disediakan.
+4. Klik tombol Login.
+
+**E. Catatan**
+Backend dan frontend harus berjalan bersamaan. Jangan menutup terminal selama aplikasi digunakan.
